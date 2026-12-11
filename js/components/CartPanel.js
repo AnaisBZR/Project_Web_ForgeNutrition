@@ -1,18 +1,3 @@
-/*
-    <cart-panel> component
-    ======================
-    Vue Mastery – Lesson 10: Communicating Events
-
-    The cart data belongs to the ROOT app. This component only RECEIVES
-    the data with props and SENDS events back to the parent:
-    - "close"        => close the panel
-    - "remove-item"  => payload: variant id (remove one bag)
-    - "add-item"     => payload: variant id (add one more bag)
-
-    In index.html:
-        <cart-panel :items="cartItems" ... @remove-item="removeFromCart"></cart-panel>
-*/
-
 app.component('cart-panel', {
     props: {
         items: { type: Array, required: true },
@@ -24,7 +9,6 @@ app.component('cart-panel', {
     emits: ['close', 'remove-item', 'add-item'],
 
     template:
-        /*html*/
         `<div>
             <!-- dark background behind the panel (click to close) -->
             <div class="cart-overlay" :class="{ visible: isOpen }" @click="$emit('close')"></div>
