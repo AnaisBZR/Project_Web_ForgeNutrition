@@ -1,20 +1,3 @@
-/*
-    data.js
-    =======
-    This file only contains the DATA of our application (no Vue code).
-    Keeping the data in a separate file makes our main.js file shorter
-    and easier to read (same idea as "data/data.js" in the vue.js-intro repo).
-
-    Every product has:
-    - general information (name, category, description, ...)
-    - "details"  => an array of strings (used by the <product-details> component)
-    - "variants" => an array of objects (one object per flavor)
-                    each variant has its own color, image, price, and quantity
-
-    NOTE: Forge Nutrition is a fictional brand and these products are
-    invented for a school project.
-*/
-
 const products = [
     {
         id: 101,
@@ -75,11 +58,7 @@ const products = [
     }
 ];
 
-/*
-    Sample reviews (invented for the demo).
-    The key of each array is the product "id",
-    so every product has its own list of reviews.
-*/
+
 const sampleReviews = {
     101: [
         { name: 'Sam', review: 'The chocolate flavor tastes like a milkshake and mixes with no lumps.', rating: 5, recommend: 'yes' }
@@ -90,7 +69,6 @@ const sampleReviews = {
     103: []
 };
 
-// Tips for the "Good to Know" section (rendered with v-for):
 const nutritionTips = [
     { id: 1, icon: '🥗', title: 'Food first', text: 'Supplements complete a balanced diet, they don\'t replace real meals.' },
     { id: 2, icon: '💧', title: 'Stay hydrated', text: 'Drink water regularly during the day, especially when you train.' },
