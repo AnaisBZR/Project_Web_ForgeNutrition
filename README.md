@@ -23,7 +23,11 @@ An internet connection is required because Vue is loaded from the CDN.
 ## Folder structure
 ```
 index.html                     → page structure + root template (#app)
-css/styles.css                 → all styles + media queries (600px, 900px, print)
+css/base.css                   → variables, reset, buttons, header, hero, shop tabs
+css/product.css                → product stage, flavors, "Supplement Facts" panel
+css/sections.css               → reviews, tips, about, footer
+css/cart.css                   → toast message and cart panel
+css/responsive.css             → media queries (600px, 900px, reduced motion, print)
 js/data.js                     → products, sample reviews, tips (data only)
 js/main.js                     → Vue.createApp() – root app (cart, menu, reviews)
 js/components/
