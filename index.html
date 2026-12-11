@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Forge Nutrition – a responsive Vue.js 3 demo website for dietary supplements (school project).">
+    <title>Forge Nutrition | Whey, collagen and creatine</title>
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+
+    <!-- Google Fonts: "Archivo" (one family, we use its "width" axis for the headings) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+
+    <!-- Our CSS files (responsive.css must be the LAST one) -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/product.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <!--
+        Lesson 2: the whole page is inside the element with id="app",
+        so Vue controls everything inside it (header, main, footer).
+        v-cloak hides the {{ }} until Vue is ready (see [v-cloak] in css/base.css)
+    -->
+    <div id="app" v-cloak>
+
+        <!-- Announcement bar: the text changes with the "premium" data (Lesson 4) -->
+        <p class="announcement">
+            <span v-if="premium">Club member: free shipping on every order</span>
+            <span v-else>Free shipping on orders over $75</span>
+        </p>
+
+        <!-- ================= HEADER + NAVIGATION ================= -->
+        <header class="site-header">
+            <div class="container header-inner">
+                <a href="#top" class="logo" @click="closeMenu">
+                    <img src="img/logo.svg" alt="" width="34" height="34">
+                    <!-- Lesson 1/2: text interpolation (Mustache syntax) -->
+                    <span>{{ brand }}<small>Nutrition</small></span>
+                </a>
+
+                <!-- Lesson 7: class binding => the menu gets the class "open" when menuOpen is true -->
+                <nav class="main-nav" :class="{ open: menuOpen }" aria-label="Main navigation">
+                    <ul>
+                        <!-- Lesson 5: v-for over the navigation links -->
+                        <li v-for="link in navLinks" :key="link.id">
+                            <a :href="link.href" @click="closeMenu">{{ link.text }}</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="header-actions">
+                    <!-- Lesson 6: event handling -->
+                    <button type="button" class="cart-button" @click="toggleCart" aria-label="Open cart">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M6 7h12l-1 13H7L6 7z" />
+                            <path d="M9 7a3 3 0 0 1 6 0" />
+                        </svg>
+                        <span class="cart-label">Cart</span>
+                        <!-- Lesson 7: class binding on the counter -->
+                        <span class="cart-count" :class="{ bump: cartCount > 0 }">{{ cartCount }}</span>
+                    </button>
+
+                    <!-- Hamburger button: only visible on small screens (see the media queries) -->
+                    <button type="button" class="menu-toggle" @click="toggleMenu" :aria-expanded="menuOpen" aria-label="Toggle menu">
+                        <span v-if="!menuOpen">☰</span>
+                        <span v-else>✕</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main id="top">
+            <!-- ================= HERO ================= -->
+            <section class="hero">
+                <div class="container hero-inner">
+                    <div class="hero-text">
+                        <h1>Know exactly what's in your scoop.</h1>
+                        <p class="hero-lead">Whey, collagen and creatine with short ingredient lists and lab-tested batches. Nothing hidden, nothing extra.</p>
+                        <div class="hero-actions">
+                            <a href="#shop" class="button button-primary button-large">Shop supplements</a>
+                            <a href="#tips" class="button button-ghost button-large">Read the basics</a>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual" aria-hidden="true">
+                        <div class="hero-disc"></div>
+                        <img class="hero-pouch" src="img/collagen-lemon.svg" alt="" width="400" height="400">
+                        <img class="hero-tub" src="img/whey-chocolate.svg" alt="" width="400" height="400">
+                        <img class="hero-jar" src="img/creatine-blueraspberry.svg" alt="" width="400" height="400">
+                    </div>
+                </div>
+
+                <ul class="container trust">
+                    <li>
+                        <strong>Tested by an independent lab</strong>
+                        <span>Every batch, before it ships</span>
+                    </li>
+                    <li>
+                        <strong>Full ingredient list</strong>
+                        <span>Printed on the front of every label</span>
+                    </li>
+                    <li>
+                        <strong>30 days to change your mind</strong>
+                        <span>Full refund, even on an opened tub</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- ================= SHOP ================= -->
+            <section id="shop" class="section">
+                <div class="container">
+                    <div class="shop-head">
+                        <div>
+                            <h2>Shop supplements</h2>
+                            <p class="section-lead">Pick a product, then a flavor.</p>
+                        </div>
+
+                        <!-- Tabs to choose the product (Lesson 5 + 6 + 7) -->
+                        <div class="tabs" role="tablist" aria-label="Products">
+                            <button
+                                v-for="(product, index) in products"
+                                :key="product.id"
+                                type="button"
+                                role="tab"
+                                class="tab"
+                                :class="{ active: index === selectedProductIndex }"
+                                :aria-selected="index === selectedProductIndex"
+                                @click="selectProduct(index)">
+                                {{ product.category }}
+                            </button>
+                        </div>
+                    </div>
+
+                    <!--
+                        Lesson 9: our component with PROPS (:product, :premium, :cart, :rating, :review-count)
+                        Lesson 10: listening to the EVENTS emitted by the component
+
+                        NOTE: in an HTML file (in-DOM template), we must write the
+                        component name in kebab-case and use a closing tag.
+
+                        :key="selectedProduct.id" => Vue creates a new component when
+                        the product changes, so the selected flavor goes back to the first one.
+                    -->
+                    <product-display
+                        :key="selectedProduct.id"
+                        :product="selectedProduct"
+                        :premium="premium"
+                        :cart="cart"
+                        :rating="averageRating"
+                        :review-count="selectedReviews.length"
+                        @add-to-cart="updateCart"
+                        @remove-from-cart="removeFromCart">
+                    </product-display>
+
+                    <!-- Lesson 11: v-model on a checkbox, sent as a prop to product-display -->
+                    <label class="club-toggle">
+                        <input type="checkbox" v-model="premium">
+                        <span><strong>I'm a Forge Club member.</strong> Club members get free shipping on every order.</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- ================= REVIEWS ================= -->
+            <section id="reviews" class="section section-tint">
+                <div class="container">
+                    <h2>Reviews of {{ selectedProduct.name }}</h2>
+                    <p class="section-lead">Change the product in the shop to read the other reviews.</p>
+                    <div class="reviews-grid">
+                        <review-list :reviews="selectedReviews"></review-list>
+                        <review-form
+                            :product-name="selectedProduct.name"
+                            @review-submitted="addReview">
+                        </review-form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= GOOD TO KNOW ================= -->
+            <section id="tips" class="section">
+                <div class="container">
+                    <h2>Before you buy any supplement</h2>
+                    <p class="section-lead">Four simple rules we follow ourselves.</p>
+                    <ul class="tips">
+                        <li v-for="tip in nutritionTips" :key="tip.id" class="tip">
+                            <span class="tip-icon" aria-hidden="true">{{ tip.icon }}</span>
+                            <h3>{{ tip.title }}</h3>
+                            <p>{{ tip.text }}</p>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ================= ABOUT US ================= -->
+            <section id="about" class="about">
+                <div class="container about-inner">
+                    <h2>We started Forge because we couldn't read our own protein labels.</h2>
+                    <div class="about-text">
+                        <p>Two gym friends, one kitchen table, and a lot of tubs with long lists of words nobody could pronounce. Today every product we sell shows exactly what is inside, and every batch is checked by an independent lab before it leaves our warehouse.</p>
+                        <a href="#shop" class="button button-light">See the products</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container footer-grid">
+                <div class="footer-brand">
+                    <a href="#top" class="logo logo-light">
+                        <img src="img/logo.svg" alt="" width="30" height="30">
+                        <span>{{ brand }}<small>Nutrition</small></span>
+                    </a>
+                    <p>&copy; {{ year }} {{ brand }} Nutrition. A fictional brand created for a school project.</p>
+                </div>
+
+                <div>
+                    <h3>Shop</h3>
+                    <ul>
+                        <!-- Lesson 5 + 6: the footer links also select the product -->
+                        <li v-for="(product, index) in products" :key="product.id">
+                            <a href="#shop" @click="selectProduct(index)">{{ product.category }}</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>Built with</h3>
+                    <ul>
+                        <li><a href="https://vuejs.org/" target="_blank" rel="noopener noreferrer">Vue.js 3</a></li>
+                        <li>HTML, CSS and JavaScript</li>
+                        <li>Media queries (no framework)</li>
+                    </ul>
+                </div>
+
+                <p class="disclaimer">Dietary supplements are not a substitute for a varied diet. Talk to a health professional before use, especially if you are pregnant, take medication or have a medical condition.</p>
+            </div>
+        </footer>
+
+        <!-- Small message after "Add to cart" (Lesson 4: v-if + Lesson 7: class) -->
+        <div class="toast" :class="{ visible: toastMessage }" role="status" aria-live="polite">
+            <span v-if="toastMessage">{{ toastMessage }}</span>
+            <button v-if="toastMessage" type="button" @click="toggleCart">View cart</button>
+        </div>
+
+        <!-- Cart panel (Lesson 10): receives props, emits events -->
+        <cart-panel
+            :items="cartItems"
+            :subtotal="cartSubtotal"
+            :shipping="shippingCost"
+            :is-open="cartOpen"
+            @close="cartOpen = false"
+            @remove-item="removeFromCart"
+            @add-item="addOneMore">
+        </cart-panel>
+    </div>
+
+    <!-- 1. Calling the Vue Framework using CDN: -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <!-- 2. Our data file: -->
+    <script src="js/data.js"></script>
+
+    <!-- 3. Creating the Vue application (Vue.createApp): -->
+    <script src="js/main.js"></script>
+
+    <!-- 4. Registering our components (app.component): -->
+    <script src="js/components/ProductDetails.js"></script>
+    <script src="js/components/ProductDisplay.js"></script>
+    <script src="js/components/CartPanel.js"></script>
+    <script src="js/components/ReviewForm.js"></script>
+    <script src="js/components/ReviewList.js"></script>
+
+    <!-- 5. Mounting our Vue application to the HTML DOM: -->
+    <script>
+        const mountedApp = app.mount('#app');
+    </script>
+</body>
+
+</html>

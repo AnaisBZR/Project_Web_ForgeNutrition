@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<defs><radialGradient id="floor" cx=".5" cy=".5" r=".5">
+  <stop offset="0" stop-color="#0b1020" stop-opacity=".35"/>
+  <stop offset="1" stop-color="#0b1020" stop-opacity="0"/>
+</radialGradient><linearGradient id="sh" x1="0" x2="1" y1="0" y2="0">
+  <stop offset="0" stop-color="#000" stop-opacity=".42"/>
+  <stop offset=".10" stop-color="#000" stop-opacity=".12"/>
+  <stop offset=".24" stop-color="#fff" stop-opacity=".10"/>
+  <stop offset=".31" stop-color="#fff" stop-opacity=".32"/>
+  <stop offset=".37" stop-color="#fff" stop-opacity=".04"/>
+  <stop offset=".72" stop-color="#000" stop-opacity=".04"/>
+  <stop offset=".90" stop-color="#000" stop-opacity=".22"/>
+  <stop offset="1" stop-color="#000" stop-opacity=".45"/>
+</linearGradient>
+<linearGradient id="lidTop" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3a3f4a"/><stop offset="1" stop-color="#1e2229"/></linearGradient>
+<linearGradient id="gloss" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<ellipse cx="200" cy="352" rx="150" ry="20" fill="url(#floor)"/>
+
+<!-- body -->
+<path d="M112,100 L112,336 A88.0,20 0 0 0 288,336 L288,100 A88.0,20 0 0 1 112,100 Z" fill="#1b1e24"/>
+<!-- label -->
+<path d="M112,136 A88.0,20 0 0 0 288,136 L288,300 A88.0,20 0 0 1 112,300 Z" fill="#e65c7f"/>
+<path d="M112,136 A88.0,20 0 0 0 288,136 L288,146 A88.0,20 0 0 1 112,146 Z" fill="#000" opacity=".12"/>
+<path id="t1" d="M126,184 A74.0,16 0 0 0 274,184" fill="none"/><text font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="34" font-weight="900" letter-spacing="5" fill="#ffffff" text-anchor="middle"><textPath href="#t1" startOffset="50%">FORGE</textPath></text>
+<path id="t2" d="M126,210 A74.0,16 0 0 0 274,210" fill="none"/><text font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2.5" fill="#ffffff" text-anchor="middle"><textPath href="#t2" startOffset="50%">WHEY ISOLATE</textPath></text>
+<path d="M152,226 A48.0,16 0 0 0 248,226 L248,250 A48.0,16 0 0 1 152,250 Z" fill="#15171c" opacity=".88"/>
+<path id="t3" d="M152,243 A48.0,16 0 0 0 248,243" fill="none"/><text font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5" fill="#fff" text-anchor="middle"><textPath href="#t3" startOffset="50%">STRAWBERRY</textPath></text>
+<path id="t4" d="M126,282 A74.0,16 0 0 0 274,282" fill="none"/><text font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1.2" fill="#ffffff" text-anchor="middle"><textPath href="#t4" startOffset="50%">25 g PROTEIN PER SCOOP</textPath></text>
+<!-- shading on body + label -->
+<path d="M112,100 L112,336 A88.0,20 0 0 0 288,336 L288,100 A88.0,20 0 0 1 112,100 Z" fill="url(#sh)"/>
+<!-- lid -->
+<path d="M106,72 L106,104 A94.0,21 0 0 0 294,104 L294,72 A94.0,21 0 0 1 106,72 Z" fill="#22262e"/>
+<line x1="112" y1="72" x2="112" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/><line x1="120" y1="72" x2="120" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/><line x1="128" y1="72" x2="128" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/><line x1="136" y1="72" x2="136" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/><line x1="144" y1="72" x2="144" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/><line x1="152" y1="72" x2="152" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/><line x1="160" y1="72" x2="160" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/><line x1="168" y1="72" x2="168" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/><line x1="176" y1="72" x2="176" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/><line x1="184" y1="72" x2="184" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/><line x1="192" y1="72" x2="192" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/><line x1="200" y1="72" x2="200" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/><line x1="208" y1="72" x2="208" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/><line x1="216" y1="72" x2="216" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/><line x1="224" y1="72" x2="224" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/><line x1="232" y1="72" x2="232" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/><line x1="240" y1="72" x2="240" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/><line x1="248" y1="72" x2="248" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/><line x1="256" y1="72" x2="256" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/><line x1="264" y1="72" x2="264" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/><line x1="272" y1="72" x2="272" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/><line x1="280" y1="72" x2="280" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/><line x1="288" y1="72" x2="288" y2="104" stroke="#000" stroke-opacity=".25" stroke-width="2"/>
+<path d="M106,72 L106,104 A94.0,21 0 0 0 294,104 L294,72 A94.0,21 0 0 1 106,72 Z" fill="url(#sh)"/>
+<ellipse cx="200" cy="72" rx="94.0" ry="21" fill="url(#lidTop)"/>
+<ellipse cx="200" cy="72" rx="80.0" ry="15" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="2"/>
+<g transform="translate(200,70) scale(0.9)"><path d="M-13 11 L0 -12 L13 11 Z" fill="#3b5bdb"/><path d="M-5.5 11 L0 1.5 L5.5 11 Z" fill="#262b33"/></g>
+<ellipse cx="170" cy="64" rx="40" ry="6" fill="url(#gloss)"/>
+</svg>

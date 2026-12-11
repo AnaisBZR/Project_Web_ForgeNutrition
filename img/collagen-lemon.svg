@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<defs><radialGradient id="floor" cx=".5" cy=".5" r=".5">
+  <stop offset="0" stop-color="#0b1020" stop-opacity=".35"/>
+  <stop offset="1" stop-color="#0b1020" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="pouchShade" x1="0" x2="1" y1="0" y2="0">
+  <stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".12" stop-color="#000" stop-opacity=".04"/>
+  <stop offset=".3" stop-color="#fff" stop-opacity=".35"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/>
+  <stop offset=".82" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".26"/>
+</linearGradient>
+<linearGradient id="pouchV" x1="0" x2="0" y1="0" y2="1">
+  <stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".85" stop-color="#000" stop-opacity=".0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/>
+</linearGradient>
+<clipPath id="pouchClip"><path id="pouchShape" d="M118,70 L284,70 L286,96 C292,150 298,250 300,318 C300,336 290,344 272,345 L128,345 C110,344 100,336 100,318 C102,250 108,150 114,96 Z"/></clipPath></defs>
+<ellipse cx="200" cy="352" rx="150" ry="20" fill="url(#floor)"/>
+
+<path d="M118,70 L284,70 L286,96 C292,150 298,250 300,318 C300,336 290,344 272,345 L128,345 C110,344 100,336 100,318 C102,250 108,150 114,96 Z" fill="#f4f5f7"/>
+<g clip-path="url(#pouchClip)">
+  <!-- top seal -->
+  <rect x="90" y="60" width="220" height="30" fill="#e6e8ec"/>
+  <g stroke="#cfd3da" stroke-width="1.2"><line x1="120" y1="72" x2="120" y2="88"/><line x1="125" y1="72" x2="125" y2="88"/><line x1="130" y1="72" x2="130" y2="88"/><line x1="135" y1="72" x2="135" y2="88"/><line x1="140" y1="72" x2="140" y2="88"/><line x1="145" y1="72" x2="145" y2="88"/><line x1="150" y1="72" x2="150" y2="88"/><line x1="155" y1="72" x2="155" y2="88"/><line x1="160" y1="72" x2="160" y2="88"/><line x1="165" y1="72" x2="165" y2="88"/><line x1="170" y1="72" x2="170" y2="88"/><line x1="175" y1="72" x2="175" y2="88"/><line x1="180" y1="72" x2="180" y2="88"/><line x1="185" y1="72" x2="185" y2="88"/><line x1="190" y1="72" x2="190" y2="88"/><line x1="195" y1="72" x2="195" y2="88"/><line x1="200" y1="72" x2="200" y2="88"/><line x1="205" y1="72" x2="205" y2="88"/><line x1="210" y1="72" x2="210" y2="88"/><line x1="215" y1="72" x2="215" y2="88"/><line x1="220" y1="72" x2="220" y2="88"/><line x1="225" y1="72" x2="225" y2="88"/><line x1="230" y1="72" x2="230" y2="88"/><line x1="235" y1="72" x2="235" y2="88"/><line x1="240" y1="72" x2="240" y2="88"/><line x1="245" y1="72" x2="245" y2="88"/><line x1="250" y1="72" x2="250" y2="88"/><line x1="255" y1="72" x2="255" y2="88"/><line x1="260" y1="72" x2="260" y2="88"/><line x1="265" y1="72" x2="265" y2="88"/><line x1="270" y1="72" x2="270" y2="88"/><line x1="275" y1="72" x2="275" y2="88"/><line x1="280" y1="72" x2="280" y2="88"/></g>
+  <line x1="100" y1="104" x2="300" y2="104" stroke="#c9ced6" stroke-width="2" stroke-dasharray="5 4"/>
+  <!-- color block with wave -->
+  <path d="M90,232 C150,212 250,252 310,226 L310,360 L90,360 Z" fill="#f6d643"/>
+  <path d="M90,232 C150,212 250,252 310,226" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+  <g transform="translate(200,140) scale(1.05)"><path d="M-13 11 L0 -12 L13 11 Z" fill="#3b5bdb"/><path d="M-5.5 11 L0 1.5 L5.5 11 Z" fill="#f4f5f7"/></g>
+  <text x="200" y="186" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="32" font-weight="900" letter-spacing="5" fill="#15171c">FORGE</text>
+  <text x="200" y="208" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="2.4" fill="#4a5161">COLLAGEN PEPTIDES</text>
+  <text x="200" y="282" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="900" letter-spacing="2" fill="#15171c">LEMON</text>
+  <text x="200" y="304" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="#15171c" opacity=".85">10 g COLLAGEN · 300 g</text>
+  <!-- wrinkles -->
+  <path d="M140,96 C150,130 146,170 150,200" stroke="#000" stroke-opacity=".05" stroke-width="6" fill="none"/>
+  <path d="M262,100 C258,140 266,180 258,214" stroke="#fff" stroke-opacity=".5" stroke-width="4" fill="none"/>
+  <rect x="90" y="60" width="220" height="300" fill="url(#pouchShade)"/>
+  <rect x="90" y="60" width="220" height="300" fill="url(#pouchV)"/>
+</g>
+<path d="M118,70 L118,70 L122,73 L126,70 L130,73 L134,70 L138,73 L142,70 L146,73 L150,70 L154,73 L158,70 L162,73 L166,70 L170,73 L174,70 L178,73 L182,70 L186,73 L190,70 L194,73 L198,70 L202,73 L206,70 L210,73 L214,70 L218,73 L222,70 L226,73 L230,70 L234,73 L238,70 L242,73 L246,70 L250,73 L254,70 L258,73 L262,70 L266,73 L270,70 L274,73 L278,70 L282,73 L284,70" fill="none" stroke="#d5d9df" stroke-width="1"/>
+<circle cx="276" cy="94" r="3" fill="#fff" stroke="#c9ced6"/>
+</svg>
